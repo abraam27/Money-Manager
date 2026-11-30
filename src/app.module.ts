@@ -5,6 +5,7 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { AccountsModule } from './accounts/accounts.module';
 import { AuthModule } from './auth/auth.module';
+import { MongooseModule } from '@nestjs/mongoose';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -21,8 +22,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     UsersModule,
     AccountsModule,
     AuthModule,
+    MongooseModule.forRoot(process.env.MONGODB_URI ?? 'mongodb://localhost:27017', {
+      dbName: 'money-management',
+    }
+    ),
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }
